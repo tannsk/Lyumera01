@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Люмера — бутик-отель</title>
+<style>
+  :root{
+    --cream:#F7F1E5;
+    --sand:#E8DCC8;
+    --ink:#2B2A26;
+    --green:#3E5641;
+    --green-dark:#2E4232;
+    --accent:#B4835A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6;}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:normal;letter-spacing:.02em;}
+  section{padding:80px 20px;}
+  .wrap{max-width:1100px;margin:0 auto;}
+
+  /* Шапка */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--sand);}
+  .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;}
+  .logo{font-size:22px;letter-spacing:.35em;text-transform:none;color:var(--green-dark);text-decoration:none;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:15px;}
+  .nav-links a:hover{color:var(--accent);}
+  .btn{display:inline-block;background:var(--green);color:#F7F1E5;padding:12px 28px;border-radius:2px;text-decoration:none;font-size:15px;letter-spacing:.08em;transition:background .2s;}
+  .btn:hover{background:var(--green-dark);}
+  @media(max-width:760px){.nav-links{display:none;}}
+
+  /* Обложка */
+  .hero{min-height:86vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,var(--sand) 0%,var(--cream) 100%);}
+  .hero .kicker{font-size:14px;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+  .hero h1{font-size:clamp(48px,9vw,96px);color:var(--green-dark);letter-spacing:.18em;margin-bottom:14px;}
+  .hero .tagline{font-size:20px;font-style:italic;color:var(--ink);opacity:.8;margin-bottom:38px;}
+  .hero .divider{width:60px;height:1px;background:var(--accent);margin:0 auto 38px;}
+
+  /* Заголовки секций */
+  .sec-title{text-align:center;font-size:32px;color:var(--green-dark);margin-bottom:14px;}
+  .sec-sub{text-align:center;font-style:italic;opacity:.7;margin-bottom:50px;}
+
+  /* Об отеле */
+  .about{background:#FDFBF6;}
+  .about-cols{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .about-visual{background:linear-gradient(135deg,var(--sand),#D9C9A8);border-radius:3px;height:340px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:italic;letter-spacing:.1em;}
+  .about p{margin-bottom:16px;}
+  @media(max-width:760px){.about-cols{grid-template-columns:1fr;}}
+
+  .feature{margin:22px 0;padding-left:20px;border-left:2px solid var(--accent);}
+  .feature b{color:var(--green-dark);}
+
+  /* Номера */
+  .rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .room{background:#FDFBF6;border:1px solid var(--sand);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;}
+  .room-visual{height:180px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:italic;letter-spacing:.08em;}
+  .r1{background:linear-gradient(135deg,#8A9A87,#5C7360);}
+  .r2{background:linear-gradient(135deg,#B4835A,#8F6440);}
+  .r3{background:linear-gradient(135deg,#6C7E86,#47585F);}
+  .room-body{padding:24px;flex:1;display:flex;flex-direction:column;}
+  .room h3{font-size:21px;color:var(--green-dark);margin-bottom:8px;}
+  .room p{font-size:15px;opacity:.85;flex:1;}
+  .room .price{margin-top:18px;font-size:22px;color:var(--accent);}
+  .room .price small{font-size:14px;color:var(--ink);opacity:.6;}
+  @media(max-width:900px){.rooms-grid{grid-template-columns:1fr;}}
+
+  /* Услуги */
+  .services{background:#FDFBF6;}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center;}
+  .service .icon{font-size:30px;margin-bottom:12px;}
+  .service b{display:block;color:var(--green-dark);margin-bottom:6px;}
+  .service p{font-size:15px;opacity:.8;}
+  @media(max-width:760px){.services-grid{grid-template-columns:1fr;}}
+
+  /* Отзывы */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .review{background:#FDFBF6;border:1px solid var(--sand);border-radius:3px;padding:28px;font-style:italic;}
+  .review .stars{color:var(--accent);letter-spacing:.2em;margin-bottom:12px;}
+  .review .author{margin-top:14px;font-style:normal;font-size:14px;color:var(--green-dark);}
+  @media(max-width:900px){.reviews-grid{grid-template-columns:1fr;}}
+
+  /* Бронирование */
+  .booking{background:var(--green);color:#F7F1E5;}
+  .booking .sec-title,.booking .sec-sub{color:#F7F1E5;}
+  .form{max-width:560px;margin:0 auto;display:grid;gap:16px;}
+  .form input,.form select,.form textarea{padding:14px;border:1px solid rgba(247,241,229,.4);background:rgba(255,255,255,.08);color:#F7F1E5;font-family:Georgia,serif;font-size:15px;border-radius:2px;width:100%;}
+  .form input::placeholder,.form textarea::placeholder{color:rgba(247,241,229,.6);}
+  .form select option{color:var(--ink);}
+  .form .btn{background:var(--accent);border:none;cursor:pointer;font-family:Georgia,serif;}
+  .form .btn:hover{background:#9C6E48;}
+
+  /* Подвал */
+  footer{background:var(--green-dark);color:rgba(247,241,229,.85);padding:50px 20px;text-align:center;}
+  footer .logo{display:inline-block;color:#F7F1E5;margin-bottom:14px;}
+  footer p{font-size:14px;opacity:.8;}
+  footer .contacts{margin:16px 0;font-size:16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top">Люмера</a>
+    <div class="nav-links">
+      <a href="#about">Об отеле</a>
+      <a href="#rooms">Номера</a>
+      <a href="#services">Услуги</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <a class="btn" href="#booking">Забронировать</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <div class="kicker">бутик-отель · Новосибирск</div>
+    <h1>Люмера</h1>
+    <div class="tagline">тишина, свет и маленькие радости в самом сердце города</div>
+    <div class="divider"></div>
+    <a class="btn" href="#booking">Забронировать номер</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 class="sec-title">Об отеле</h2>
+    <p class="sec-sub">дом, в котором хочется задержаться</p>
+    <div class="about-cols">
+      <div>
+        <p>«Люмера» — небольшой бутик-отель на двадцать номеров. Мы убрали всё лишнее и оставили главное: удобные кровати, естественный свет, внимательный сервис и атмосферу, в которой замедляешься.</p>
+        <div class="feature"><b>Расположение</b> — тихая улица в пяти минутах от набережной и главных ресторанов города.</div>
+        <div class="feature"><b>Завтраки</b> — готовим по утрам из локальных продуктов, подаём до 11:00.</div>
+        <div class="feature"><b>Сервис</b> — заезд и выезд без очередей, помощь с любыми планами на день.</div>
+      </div>
+      <div class="about-visual">— здесь будет ваше фото отеля —</div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <h2 class="sec-title">Номера</h2>
+    <p class="sec-sub">с ценами за ночь — просто замените цифры на свои</p>
+    <div class="rooms-grid">
+      <div class="room">
+        <div class="room-visual r1">— фото номера —</div>
+        <div class="room-body">
+          <h3>Комфорт</h3>
+          <p>18 м² · двуспальная кровать · рабочее место</p>
+          <div class="price">5 900 ₽ <small>/ ночь</small></div>
+        </div>
+      </div>
+      <div class="room">
+        <div class="room-visual r2">— фото номера —</div>
+        <div class="room-body">
+          <h3>Люкс</h3>
+          <p>28 м² · зона отдыха · вид на город</p>
+          <div class="price">8 400 ₽ <small>/ ночь</small></div>
+        </div>
+      </div>
+      <div class="room">
+        <div class="room-visual r3">— фото номера —</div>
+        <div class="room-body">
+          <h3>Семейный</h3>
+          <p>34 м² · две спальни · до 4 гостей</p>
+          <div class="price">11 200 ₽ <small>/ ночь</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2 class="sec-title">Услуги</h2>
+    <p class="sec-sub">всё включено, остальное — по желанию</p>
+    <div class="services-grid">
+      <div class="service"><div class="icon">☕</div><b>Завтрак включён</b><p>Свежая выпечка, сезонные блюда и хороший кофе каждое утро.</p></div>
+      <div class="service"><div class="icon">🚗</div><b>Парковка</b><p>Охраняемая стоянка для гостей отеля — бесплатно.</p></div>
+      <div class="service"><div class="icon">🔑</div><b>Заезд 24/7</b><p>Приезжайте в любое время — дежурный администратор всегда на месте.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2 class="sec-title">Отзывы</h2>
+    <p class="sec-sub">что говорят гости</p>
+    <div class="reviews-grid">
+      <div class="review"><div class="stars">★★★★★</div>«Идеальная тишина, завтраки и кровать, из которой не хочется вставать. Вернёмся.»<div class="author">— Анна, Москва</div></div>
+      <div class="review"><div class="stars">★★★★★</div>«Лучшее соотношение цены и качества в городе. Персонал помог спланировать весь день.»<div class="author">— Дмитрий, Санкт-Петербург</div></div>
+      <div class="review"><div class="stars">★★★★★</div>«Приехали с детьми в семейный номер — просторно, продуманно, и ребёнок в восторге от завтраков.»<div class="author">— Марина и Пётр, Красноярск</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <h2 class="sec-title">Бронирование</h2>
+    <p class="sec-sub">оставьте заявку — ответим в течение часа</p>
+    <form class="form" action="mailto:reception@lymera-hotel.ru" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="Телефон" required>
+      <select name="room">
+        <option>Комфорт — 5 900 ₽</option>
+        <option>Люкс — 8 400 ₽</option>
+        <option>Семейный — 11 200 ₽</option>
+      </select>
+      <input type="text" name="dates" placeholder="Даты заезда и выезда">
+      <textarea name="comment" rows="3" placeholder="Пожелания"></textarea>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer id="contacts">
+  <a class="logo" href="#top">Люмера</a>
+  <p class="contacts">г. Новосибирск, ул. Примерная, 12 · +7 (383) 000-00-00</p>
+  <p>Заезд с 14:00 · Выезд до 12:00 · © 2026 Бутик-отель «Люмера»</p>
+</footer>
+
+</body>
+</html>
